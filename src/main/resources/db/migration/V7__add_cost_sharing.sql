@@ -1,0 +1,1 @@
+ALTER TABLE travel_plans ADD COLUMN cost_sharing_enabled BOOLEAN NOT NULL DEFAULT FALSE;

@@ -1,0 +1,35 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5455/gc2b_dev
+    username: gc2b
+    password: gc2b
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  flyway:
+    enabled: false
+  security:
+    oauth2:
+      client:
+        registration:
+          azure:
+            client-id: test
+            client-secret: test
+            authorization-grant-type: authorization_code
+            scope: openid
+        provider:
+          azure:
+            authorization-uri: http://localhost
+            token-uri: http://localhost
+            jwk-set-uri: http://localhost/jwks
+
+AZURE_TENANT_ID: test-tenant
+
+azure:
+  storage:
+    connection-string: DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tiqr1e5bNa;BlobEndpoint=http://localhost:10000/devstoreaccount1
+    container-name: test
+
+app:
+  frontend-url: http://localhost:4200

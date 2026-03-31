@@ -1,0 +1,39 @@
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:5432/gc2b_prod
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  security:
+    oauth2:
+      client:
+        registration:
+          azure:
+            redirect-uri: https://gc2b-backend-gve6bmd6hsbmb8ck.northeurope-01.azurewebsites.net/login/oauth2/code/azure
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  frontend-url: ${FRONTEND_URL}
+
+logging:
+  level:
+    be.kdg.gc2bbackend: INFO
+    org.springframework.security: WARN
+    org.flywaydb: DEBUG
+
+server:
+  servlet:
+    session:
+      cookie:
+        same-site: none
+        secure: true
+        http-only: true

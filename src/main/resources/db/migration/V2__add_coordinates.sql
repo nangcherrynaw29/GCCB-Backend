@@ -1,0 +1,5 @@
+ALTER TABLE activities ADD COLUMN location_lat DOUBLE PRECISION;
+ALTER TABLE activities ADD COLUMN location_lng DOUBLE PRECISION;
+
+ALTER TABLE travel_plans ADD COLUMN departure_lat DOUBLE PRECISION;
+ALTER TABLE travel_plans ADD COLUMN departure_lng DOUBLE PRECISION;
